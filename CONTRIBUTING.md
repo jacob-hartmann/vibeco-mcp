@@ -8,7 +8,7 @@ Thank you for your interest in contributing to the Vibe.co MCP server! This docu
 
 - **Node.js**: v22 LTS or higher
 - **pnpm**: v10 or higher
-- **Vibe.co Account**: You'll need a Vibe.co account to generate an API key for testing
+- **Vibe.co Account**: You'll need a Vibe.co account to create API credentials for testing
 
 ### Initial Setup
 
@@ -32,10 +32,11 @@ Thank you for your interest in contributing to the Vibe.co MCP server! This docu
    cp .env.example .env
    ```
 
-   Add your Vibe.co API key:
+   Add your Vibe.co client credentials:
 
    ```text
-   VIBE_API_KEY=your-api-key-here
+   VIBE_CLIENT_ID=your-client-id
+   VIBE_CLIENT_SECRET=your-client-secret
    ```
 
 ## Development Workflow

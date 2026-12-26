@@ -1,0 +1,1911 @@
+{
+  "DELETE /audiences/{audience_id}": {
+    "args": {
+      "audience_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": null,
+    "status": 204
+  },
+  "DELETE /campaigns/{campaign_id}": {
+    "args": {
+      "account_id": 7,
+      "campaign_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": null,
+    "status": 204
+  },
+  "DELETE /creatives/{creative_id}": {
+    "args": {
+      "account_id": 7,
+      "creative_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": null,
+    "status": 204
+  },
+  "DELETE /external-identities/{ext_id}": {
+    "args": {
+      "ext_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": null,
+    "status": 204
+  },
+  "DELETE /external-identities/{ext_id}/accounts/{account_id}": {
+    "args": {
+      "account_id": 1,
+      "ext_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": null,
+    "status": 204
+  },
+  "DELETE /strategies/{strategy_id}": {
+    "args": {
+      "account_id": 7,
+      "strategy_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": null,
+    "status": 204
+  },
+  "GET /accounts": {
+    "args": {},
+    "response": [
+      {
+        "created_at": "2026-12-01T10:00:00Z",
+        "currency": "currency-sample",
+        "id": 7,
+        "name": "name-sample",
+        "status": "ACTIVE",
+        "timezone": "timezone-sample",
+        "updated_at": "2026-12-01T10:00:00Z"
+      }
+    ],
+    "status": 200
+  },
+  "GET /advertisers": {
+    "args": {
+      "account_id": 7,
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "limit": 1,
+      "name": "name-sample",
+      "offset": 0,
+      "url": "https://example.com/a"
+    },
+    "response": {
+      "data": [
+        {
+          "apps": [
+            {
+              "app_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+              "os": "ANDROID"
+            }
+          ],
+          "created_at": "2026-12-01T10:00:00Z",
+          "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "industry": "industry-sample",
+          "name": "name-sample",
+          "updated_at": "2026-12-01T10:00:00Z",
+          "url": "https://example.com/a"
+        }
+      ],
+      "limit": 7,
+      "offset": 7,
+      "total": 7
+    },
+    "status": 200
+  },
+  "GET /advertisers/{advertiser_id}": {
+    "args": {
+      "account_id": 7,
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "apps": [
+        {
+          "app_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "os": "ANDROID"
+        }
+      ],
+      "created_at": "2026-12-01T10:00:00Z",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "industry": "industry-sample",
+      "name": "name-sample",
+      "updated_at": "2026-12-01T10:00:00Z",
+      "url": "https://example.com/a"
+    },
+    "status": 200
+  },
+  "GET /audiences": {
+    "args": {
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "limit": 1,
+      "offset": 0
+    },
+    "response": {
+      "data": [
+        {
+          "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "application_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "external_audience_key": "external_audience_key-sample",
+          "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "name": "name-sample",
+          "status": "ACTIVE"
+        }
+      ],
+      "limit": 7,
+      "offset": 7,
+      "total": 7
+    },
+    "status": 200
+  },
+  "GET /audiences/{audience_id}": {
+    "args": {
+      "audience_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "created_at": "2026-12-01T10:00:00Z",
+      "description": "description-sample",
+      "display_name": "display_name-sample",
+      "external_audience_key": "external_audience_key-sample",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "name": "name-sample",
+      "status": "ACTIVE",
+      "updated_at": "2026-12-01T10:00:00Z"
+    },
+    "status": 200
+  },
+  "GET /audiences/{audience_id}/stats": {
+    "args": {
+      "audience_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "audience_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "identifiers": 7,
+      "matched_reach": 7,
+      "profiles": 7,
+      "updated_at": "2026-12-01T10:00:00Z"
+    },
+    "status": 200
+  },
+  "GET /audiences/{audience_id}/syncs/upload-url": {
+    "args": {
+      "audience_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "expires_at": "expires_at-sample",
+      "fields": {},
+      "file_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "upload_url": "https://example.com/a"
+    },
+    "status": 200
+  },
+  "GET /audiences/{audience_id}/syncs/{sync_id}": {
+    "args": {
+      "audience_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "sync_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "audience_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "audience_size": 0,
+      "expires_at": "2026-12-01T10:00:00Z",
+      "failure_reason": {
+        "code": "code-sample",
+        "details": {},
+        "message": "message-sample"
+      },
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "matched_count": 0,
+      "state": "BUILDING"
+    },
+    "status": 200
+  },
+  "GET /billing/balance": {
+    "args": {
+      "account_id": 7
+    },
+    "response": {
+      "account_id": 7,
+      "balance_cents": 7,
+      "currency": "currency-sample",
+      "updated_at": "2026-12-01T10:00:00Z"
+    },
+    "status": 200
+  },
+  "GET /billing/invoices": {
+    "args": {
+      "account_id": 7,
+      "limit": 1,
+      "offset": 0,
+      "status": "open"
+    },
+    "response": {
+      "data": [
+        {
+          "amount_cents": 7,
+          "amount_paid_cents": 7,
+          "created_at": "2026-12-01T10:00:00Z",
+          "currency": "currency-sample",
+          "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "paid_at": "2026-12-01T10:00:00Z",
+          "payment_retries": 7,
+          "status": "open"
+        }
+      ],
+      "limit": 7,
+      "offset": 7,
+      "total": 7
+    },
+    "status": 200
+  },
+  "GET /billing/invoices/{invoice_id}": {
+    "args": {
+      "account_id": 7,
+      "invoice_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "amount_cents": 7,
+      "amount_paid_cents": 7,
+      "created_at": "2026-12-01T10:00:00Z",
+      "currency": "currency-sample",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "paid_at": "2026-12-01T10:00:00Z",
+      "payment_retries": 7,
+      "status": "open"
+    },
+    "status": 200
+  },
+  "GET /billing/operations": {
+    "args": {
+      "account_id": 7,
+      "from": "2026-12-01",
+      "limit": 1,
+      "offset": 0,
+      "to": "2026-12-10"
+    },
+    "response": {
+      "data": [
+        {
+          "amount_cents": 7,
+          "operation_date": "2026-12-01",
+          "type": "type-sample"
+        }
+      ],
+      "limit": 7,
+      "offset": 7,
+      "total": 7,
+      "total_amount_cents": 7
+    },
+    "status": 200
+  },
+  "GET /campaigns": {
+    "args": {
+      "account_id": 7,
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "limit": 1,
+      "offset": 0,
+      "search": "search-sample",
+      "status": ["DRAFT"]
+    },
+    "response": {
+      "data": [
+        {
+          "active": true,
+          "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "attribution_window_in_hours": 7,
+          "budget": 7,
+          "created_at": "2026-12-01T10:00:00Z",
+          "end_date": "2026-12-10",
+          "goal": "AWARENESS",
+          "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "name": "name-sample",
+          "optimization_goal": {
+            "type": "COST_PER_SESSION",
+            "value": 7
+          },
+          "publication_date": "2026-12-01T10:00:00Z",
+          "start_date": "2026-12-01",
+          "state": "ARCHIVED",
+          "status": "DRAFT",
+          "strategies": [
+            {
+              "active": true,
+              "created_at": "2026-12-01T10:00:00Z",
+              "end_date": "2026-12-10",
+              "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+              "name": "name-sample",
+              "start_date": "2026-12-01",
+              "state": "AUTHORIZED",
+              "updated_at": "2026-12-01T10:00:00Z"
+            }
+          ],
+          "updated_at": "2026-12-01T10:00:00Z"
+        }
+      ],
+      "limit": 7,
+      "offset": 7,
+      "total": 7
+    },
+    "status": 200
+  },
+  "GET /campaigns/{campaign_id}": {
+    "args": {
+      "account_id": 7,
+      "campaign_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "active": true,
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "attribution_window_in_hours": 7,
+      "budget": 7,
+      "created_at": "2026-12-01T10:00:00Z",
+      "end_date": "2026-12-10",
+      "goal": "AWARENESS",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "name": "name-sample",
+      "optimization_goal": {
+        "type": "COST_PER_SESSION",
+        "value": 7
+      },
+      "publication_date": "2026-12-01T10:00:00Z",
+      "start_date": "2026-12-01",
+      "state": "ARCHIVED",
+      "status": "DRAFT",
+      "updated_at": "2026-12-01T10:00:00Z"
+    },
+    "status": 200
+  },
+  "GET /campaigns/{campaign_id}/creatives": {
+    "args": {
+      "account_id": 7,
+      "campaign_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "limit": 1,
+      "offset": 0
+    },
+    "response": {
+      "data": [
+        {
+          "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "approval_status": "PROCESSING",
+          "asset_url": "https://example.com/a",
+          "block_reasons": [
+            {
+              "message": "message-sample",
+              "type": "GUIDELINES"
+            }
+          ],
+          "created_at": "2026-12-01T10:00:00Z",
+          "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "name": "name-sample",
+          "type": "VIDEO",
+          "updated_at": "2026-12-01T10:00:00Z",
+          "vast_tag_url": "https://example.com/a"
+        }
+      ],
+      "limit": 7,
+      "offset": 7,
+      "total": 7
+    },
+    "status": 200
+  },
+  "GET /catalog/audiences": {
+    "args": {
+      "account_id": 7,
+      "search": "search-sample",
+      "type": "RECENT_BUYERS"
+    },
+    "response": {
+      "data": [
+        {
+          "category": "category-sample",
+          "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "l1": "l1-sample",
+          "l2": "l2-sample",
+          "l3": "l3-sample",
+          "name": "name-sample",
+          "reach": 7,
+          "reach_updated_at": "2026-12-01T10:00:00Z",
+          "type": "RECENT_BUYERS"
+        }
+      ],
+      "total": 7
+    },
+    "status": 200
+  },
+  "GET /catalog/channels": {
+    "args": {
+      "category": "category-sample",
+      "deprecated": true,
+      "limit": 1,
+      "offset": 0,
+      "search": "search-sample",
+      "type": "APPS_AND_CHANNELS"
+    },
+    "response": {
+      "data": [
+        {
+          "categories": ["categories-sample"],
+          "deprecated": true,
+          "description": "description-sample",
+          "has_landing_page": true,
+          "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "logo_hd_url": "logo_hd_url-sample",
+          "logo_url": "https://example.com/a",
+          "name": "name-sample",
+          "special_advertisers": ["DEFAULT"],
+          "type": "CHANNEL"
+        }
+      ],
+      "limit": 7,
+      "offset": 7,
+      "total": 7
+    },
+    "status": 200
+  },
+  "GET /catalog/channels/{channel_id}": {
+    "args": {
+      "channel_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "categories": ["categories-sample"],
+      "deprecated": true,
+      "description": "description-sample",
+      "has_landing_page": true,
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "logo_hd_url": "logo_hd_url-sample",
+      "logo_url": "https://example.com/a",
+      "name": "name-sample",
+      "special_advertisers": ["DEFAULT"],
+      "type": "CHANNEL"
+    },
+    "status": 200
+  },
+  "GET /creatives": {
+    "args": {
+      "account_id": 7,
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "id": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+      "limit": 1,
+      "offset": 0
+    },
+    "response": {
+      "data": [
+        {
+          "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "approval_status": "PROCESSING",
+          "asset_url": "https://example.com/a",
+          "block_reasons": [
+            {
+              "message": "message-sample",
+              "type": "GUIDELINES"
+            }
+          ],
+          "created_at": "2026-12-01T10:00:00Z",
+          "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "name": "name-sample",
+          "type": "VIDEO",
+          "updated_at": "2026-12-01T10:00:00Z",
+          "vast_tag_url": "https://example.com/a"
+        }
+      ],
+      "limit": 7,
+      "offset": 7,
+      "total": 7
+    },
+    "status": 200
+  },
+  "GET /creatives/upload-url": {
+    "args": {
+      "account_id": 7,
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "expires_at": "2026-12-01T10:00:00Z",
+      "fields": {},
+      "upload_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "upload_url": "https://example.com/a"
+    },
+    "status": 200
+  },
+  "GET /creatives/{creative_id}": {
+    "args": {
+      "account_id": 7,
+      "creative_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "approval_status": "PROCESSING",
+      "asset_url": "https://example.com/a",
+      "block_reasons": [
+        {
+          "message": "message-sample",
+          "type": "GUIDELINES"
+        }
+      ],
+      "created_at": "2026-12-01T10:00:00Z",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "name": "name-sample",
+      "type": "VIDEO",
+      "updated_at": "2026-12-01T10:00:00Z",
+      "vast_tag_url": "https://example.com/a"
+    },
+    "status": 200
+  },
+  "GET /external-identities/{ext_id}": {
+    "args": {
+      "ext_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "accounts": [
+        {
+          "account_id": 7,
+          "advertisers": ["*"]
+        }
+      ],
+      "ext_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "status": 200
+  },
+  "GET /geo/locations": {
+    "args": {
+      "deprecated": true,
+      "id": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+      "limit": 1,
+      "offset": 0,
+      "search": "search-sample",
+      "type": "REGION"
+    },
+    "response": {
+      "data": [
+        {
+          "id": "USA/NY",
+          "label": "New York",
+          "reach": 7009535,
+          "type": "REGION"
+        }
+      ],
+      "limit": 20,
+      "offset": 0,
+      "total": 1
+    },
+    "status": 200
+  },
+  "GET /reports/{report_id}": {
+    "args": {
+      "report_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "completed_at": "2026-12-01T10:00:00Z",
+      "created_at": "2026-12-01T10:00:00Z",
+      "download_url": "https://example.com/a",
+      "failure_reason": {
+        "code": "code-sample",
+        "details": {},
+        "message": "message-sample"
+      },
+      "generated_url_time": "2026-12-01T10:00:00Z",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "status": "CREATED",
+      "url_expiration_time": "2026-12-01T10:00:00Z"
+    },
+    "status": 200
+  },
+  "GET /segments/ages": {
+    "args": {},
+    "response": {
+      "data": [
+        {
+          "id": "RANGE_18_20",
+          "name": "name-sample"
+        }
+      ]
+    },
+    "status": 200
+  },
+  "GET /segments/demographics": {
+    "args": {},
+    "response": {
+      "data": [
+        {
+          "category": "category-sample",
+          "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "name": "name-sample"
+        }
+      ]
+    },
+    "status": 200
+  },
+  "GET /segments/genders": {
+    "args": {},
+    "response": {
+      "data": [
+        {
+          "id": "MALE",
+          "name": "name-sample"
+        }
+      ]
+    },
+    "status": 200
+  },
+  "GET /strategies": {
+    "args": {
+      "account_id": 7,
+      "active": true,
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "campaign_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "ends_at": "2026-12-10",
+      "limit": 1,
+      "offset": 0,
+      "starts_at": "2026-12-01"
+    },
+    "response": {
+      "data": [
+        {
+          "active": true,
+          "bidding": {
+            "cpm": 1,
+            "mode": "MANUAL"
+          },
+          "budget": 7,
+          "budget_type": "DAILY",
+          "campaign_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "created_at": "2026-12-01T10:00:00Z",
+          "creative_ids": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+          "ends_at": "2026-12-10",
+          "frequency_cap": 7,
+          "frequency_mode": "AUTOMATIC",
+          "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "name": "name-sample",
+          "starts_at": "2026-12-01",
+          "state": "AUTHORIZED",
+          "targeting": {
+            "age_ranges": ["RANGE_18_20"],
+            "audiences": {
+              "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+              "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+            },
+            "dayparting": {
+              "custom_ranges": [
+                {
+                  "end": 0,
+                  "start": 0
+                }
+              ],
+              "preset": "CUSTOM"
+            },
+            "genders": ["MALE"],
+            "geo": {
+              "cities": {
+                "exclude": ["exclude-sample"],
+                "include": ["include-sample"]
+              },
+              "congressional_districts": {
+                "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+                "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+              },
+              "counties": {
+                "exclude": ["exclude-sample"],
+                "include": ["include-sample"]
+              },
+              "metro_codes": {
+                "exclude": ["exclude-sample"],
+                "include": ["include-sample"]
+              },
+              "regions": {
+                "exclude": ["exclude-sample"],
+                "include": ["include-sample"]
+              },
+              "zip_codes": {
+                "exclude": ["exclude-sample"],
+                "include": ["include-sample"]
+              }
+            },
+            "interests": ["interests-sample"],
+            "inventory": {
+              "exclude": ["exclude-sample"],
+              "include": ["include-sample"],
+              "type": "APPS_AND_CHANNELS"
+            }
+          },
+          "updated_at": "2026-12-01T10:00:00Z"
+        }
+      ],
+      "limit": 7,
+      "offset": 7,
+      "total": 7
+    },
+    "status": 200
+  },
+  "GET /strategies/{strategy_id}": {
+    "args": {
+      "account_id": 7,
+      "strategy_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "active": true,
+      "bidding": {
+        "cpm": 1,
+        "mode": "MANUAL"
+      },
+      "budget": 7,
+      "budget_type": "DAILY",
+      "campaign_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "created_at": "2026-12-01T10:00:00Z",
+      "creative_ids": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+      "ends_at": "2026-12-10",
+      "frequency_cap": 7,
+      "frequency_mode": "AUTOMATIC",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "name": "name-sample",
+      "starts_at": "2026-12-01",
+      "state": "AUTHORIZED",
+      "targeting": {
+        "age_ranges": ["RANGE_18_20"],
+        "audiences": {
+          "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+          "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+        },
+        "dayparting": {
+          "custom_ranges": [
+            {
+              "end": 0,
+              "start": 0
+            }
+          ],
+          "preset": "CUSTOM"
+        },
+        "genders": ["MALE"],
+        "geo": {
+          "cities": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "congressional_districts": {
+            "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+            "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+          },
+          "counties": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "metro_codes": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "regions": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "zip_codes": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          }
+        },
+        "interests": ["interests-sample"],
+        "inventory": {
+          "exclude": ["exclude-sample"],
+          "include": ["include-sample"],
+          "type": "APPS_AND_CHANNELS"
+        }
+      },
+      "updated_at": "2026-12-01T10:00:00Z"
+    },
+    "status": 200
+  },
+  "GET /strategies/{strategy_id}/creatives": {
+    "args": {
+      "account_id": 7,
+      "limit": 1,
+      "offset": 0,
+      "strategy_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "data": [
+        {
+          "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "approval_status": "PROCESSING",
+          "asset_url": "https://example.com/a",
+          "block_reasons": [
+            {
+              "message": "message-sample",
+              "type": "GUIDELINES"
+            }
+          ],
+          "created_at": "2026-12-01T10:00:00Z",
+          "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "name": "name-sample",
+          "type": "VIDEO",
+          "updated_at": "2026-12-01T10:00:00Z",
+          "vast_tag_url": "https://example.com/a"
+        }
+      ],
+      "limit": 7,
+      "offset": 7,
+      "total": 7
+    },
+    "status": 200
+  },
+  "GET /user/me": {
+    "args": {},
+    "response": {
+      "email": "user@example.com",
+      "first_name": "first_name-sample",
+      "last_name": "last_name-sample"
+    },
+    "status": 200
+  },
+  "PATCH /accounts": {
+    "args": {
+      "id": 7,
+      "name": "name-sample"
+    },
+    "response": {
+      "created_at": "2026-12-01T10:00:00Z",
+      "currency": "currency-sample",
+      "id": 7,
+      "name": "name-sample",
+      "status": "ACTIVE",
+      "timezone": "timezone-sample",
+      "updated_at": "2026-12-01T10:00:00Z"
+    },
+    "status": 200
+  },
+  "PATCH /advertisers/{advertiser_id}": {
+    "args": {
+      "account_id": 7,
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "industry": "AUTOMOTIVE",
+      "name": "name-sample",
+      "url": "https://example.com/a"
+    },
+    "response": {
+      "apps": [
+        {
+          "app_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "os": "ANDROID"
+        }
+      ],
+      "created_at": "2026-12-01T10:00:00Z",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "industry": "industry-sample",
+      "name": "name-sample",
+      "updated_at": "2026-12-01T10:00:00Z",
+      "url": "https://example.com/a"
+    },
+    "status": 200
+  },
+  "PATCH /campaigns/{campaign_id}": {
+    "args": {
+      "account_id": 7,
+      "active": true,
+      "attribution_window": "TWELVE_HOURS",
+      "campaign_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "goal": "AWARENESS",
+      "name": "name-sample",
+      "optimization_goal": {
+        "type": "COST_PER_SESSION",
+        "value": 1
+      }
+    },
+    "response": {
+      "active": true,
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "attribution_window_in_hours": 7,
+      "budget": 7,
+      "created_at": "2026-12-01T10:00:00Z",
+      "end_date": "2026-12-10",
+      "goal": "AWARENESS",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "name": "name-sample",
+      "optimization_goal": {
+        "type": "COST_PER_SESSION",
+        "value": 7
+      },
+      "publication_date": "2026-12-01T10:00:00Z",
+      "start_date": "2026-12-01",
+      "state": "ARCHIVED",
+      "status": "DRAFT",
+      "updated_at": "2026-12-01T10:00:00Z"
+    },
+    "status": 200
+  },
+  "PATCH /creatives/{creative_id}": {
+    "args": {
+      "account_id": 7,
+      "creative_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "name": "name-sample"
+    },
+    "response": {
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "approval_status": "PROCESSING",
+      "asset_url": "https://example.com/a",
+      "block_reasons": [
+        {
+          "message": "message-sample",
+          "type": "GUIDELINES"
+        }
+      ],
+      "created_at": "2026-12-01T10:00:00Z",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "name": "name-sample",
+      "type": "VIDEO",
+      "updated_at": "2026-12-01T10:00:00Z",
+      "vast_tag_url": "https://example.com/a"
+    },
+    "status": 200
+  },
+  "PATCH /strategies/{strategy_id}": {
+    "args": {
+      "account_id": 7,
+      "active": true,
+      "bidding": {
+        "cpm": 1,
+        "mode": "MANUAL"
+      },
+      "budget": 1,
+      "budget_type": "DAILY",
+      "creative_ids": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+      "ends_at": "2026-12-10",
+      "frequency_cap": 1,
+      "frequency_mode": "AUTOMATIC",
+      "name": "name-sample",
+      "starts_at": "2026-12-01",
+      "strategy_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "targeting": {
+        "age_ranges": ["RANGE_18_20"],
+        "audiences": {
+          "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+          "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+        },
+        "dayparting": {
+          "custom_ranges": [
+            {
+              "end": 0,
+              "start": 0
+            }
+          ],
+          "preset": "CUSTOM"
+        },
+        "genders": ["MALE"],
+        "geo": {
+          "cities": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "congressional_districts": {
+            "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+            "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+          },
+          "counties": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "metro_codes": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "regions": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "zip_codes": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          }
+        },
+        "inventory": {
+          "exclude": ["exclude-sample"],
+          "include": ["include-sample"],
+          "type": "APPS_AND_CHANNELS"
+        }
+      }
+    },
+    "response": {
+      "active": true,
+      "bidding": {
+        "cpm": 1,
+        "mode": "MANUAL"
+      },
+      "budget": 7,
+      "budget_type": "DAILY",
+      "campaign_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "created_at": "2026-12-01T10:00:00Z",
+      "creative_ids": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+      "ends_at": "2026-12-10",
+      "frequency_cap": 7,
+      "frequency_mode": "AUTOMATIC",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "name": "name-sample",
+      "starts_at": "2026-12-01",
+      "state": "AUTHORIZED",
+      "targeting": {
+        "age_ranges": ["RANGE_18_20"],
+        "audiences": {
+          "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+          "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+        },
+        "dayparting": {
+          "custom_ranges": [
+            {
+              "end": 0,
+              "start": 0
+            }
+          ],
+          "preset": "CUSTOM"
+        },
+        "genders": ["MALE"],
+        "geo": {
+          "cities": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "congressional_districts": {
+            "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+            "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+          },
+          "counties": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "metro_codes": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "regions": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "zip_codes": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          }
+        },
+        "interests": ["interests-sample"],
+        "inventory": {
+          "exclude": ["exclude-sample"],
+          "include": ["include-sample"],
+          "type": "APPS_AND_CHANNELS"
+        }
+      },
+      "updated_at": "2026-12-01T10:00:00Z"
+    },
+    "status": 200
+  },
+  "POST /accounts": {
+    "args": {
+      "name": "name-sample"
+    },
+    "response": {
+      "created_at": "2026-12-01T10:00:00Z",
+      "currency": "currency-sample",
+      "id": 7,
+      "name": "name-sample",
+      "status": "ACTIVE",
+      "timezone": "timezone-sample",
+      "updated_at": "2026-12-01T10:00:00Z"
+    },
+    "status": 201
+  },
+  "POST /advertisers": {
+    "args": {
+      "account_id": 7,
+      "industry": "AUTOMOTIVE",
+      "name": "name-sample",
+      "url": "https://example.com/a"
+    },
+    "response": {
+      "apps": [
+        {
+          "app_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "os": "ANDROID"
+        }
+      ],
+      "created_at": "2026-12-01T10:00:00Z",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "industry": "industry-sample",
+      "name": "name-sample",
+      "updated_at": "2026-12-01T10:00:00Z",
+      "url": "https://example.com/a"
+    },
+    "status": 201
+  },
+  "POST /advertisers/{advertiser_id}/audiences": {
+    "args": {
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "external_audience_key": "external_audience_key-sample",
+      "name": "name-sample"
+    },
+    "response": {
+      "account_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "application_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "external_audience_key": "external_audience_key-sample",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "name": "name-sample",
+      "status": "ACTIVE"
+    },
+    "status": 200
+  },
+  "POST /attribution/lookup": {
+    "args": {
+      "attribution_window_days": 30,
+      "last_day": "2026-12-01",
+      "last_hour": 0,
+      "purchase_ids": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+    },
+    "response": {
+      "attribution_window_days": 30,
+      "last_day": "2026-12-01",
+      "last_hour": 0,
+      "records": [
+        {
+          "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "attributed": true,
+          "campaign_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "campaign_name": "campaign_name-sample",
+          "event_timestamp": "2026-12-01T10:00:00Z",
+          "event_value": 7,
+          "impression_timestamp": "2026-12-01T10:00:00Z",
+          "purchase_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "strategy_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "strategy_name": "strategy_name-sample"
+        }
+      ]
+    },
+    "status": 200
+  },
+  "POST /audiences/{audience_id}/syncs": {
+    "args": {
+      "audience_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "idempotency_key": "idempotency_key-sample"
+    },
+    "response": {
+      "audience_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "audience_size": 0,
+      "expires_at": "2026-12-01T10:00:00Z",
+      "failure_reason": {
+        "code": "code-sample",
+        "details": {},
+        "message": "message-sample"
+      },
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "matched_count": 0,
+      "state": "BUILDING"
+    },
+    "status": 201
+  },
+  "POST /audiences/{audience_id}/syncs/upload": {
+    "args": {
+      "audience_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "file_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "idempotency_key": "idempotency_key-sample"
+    },
+    "response": {
+      "audience_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "audience_size": 0,
+      "expires_at": "2026-12-01T10:00:00Z",
+      "failure_reason": {
+        "code": "code-sample",
+        "details": {},
+        "message": "message-sample"
+      },
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "matched_count": 0,
+      "state": "BUILDING"
+    },
+    "status": 201
+  },
+  "POST /audiences/{audience_id}/syncs/{sync_id}/actions": {
+    "args": {
+      "action": "CANCEL",
+      "audience_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "sync_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "audience_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "audience_size": 0,
+      "expires_at": "2026-12-01T10:00:00Z",
+      "failure_reason": {
+        "code": "code-sample",
+        "details": {},
+        "message": "message-sample"
+      },
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "matched_count": 0,
+      "state": "BUILDING"
+    },
+    "status": 200
+  },
+  "POST /audiences/{audience_id}/syncs/{sync_id}/batches": {
+    "args": {
+      "audience_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "batch_index": 0,
+      "idempotency_key": "idempotency_key-sample",
+      "last_batch_flag": true,
+      "record_count": 0,
+      "records": [
+        {
+          "external_ids": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+          "hashed_emails": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ],
+          "hashed_phone_numbers": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ],
+          "ifas": ["ifas-sample"],
+          "ips": ["ips-sample"]
+        }
+      ],
+      "sync_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "accepted": true,
+      "batch_index": 0,
+      "sync_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "status": 201
+  },
+  "POST /campaigns": {
+    "args": {
+      "account_id": 7,
+      "active": true,
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "attribution_window": "TWELVE_HOURS",
+      "countries": ["USA"],
+      "goal": "AWARENESS",
+      "name": "name-sample",
+      "optimization_goal": {
+        "type": "COST_PER_SESSION",
+        "value": 1
+      }
+    },
+    "response": {
+      "active": true,
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "attribution_window_in_hours": 7,
+      "budget": 7,
+      "created_at": "2026-12-01T10:00:00Z",
+      "end_date": "2026-12-10",
+      "goal": "AWARENESS",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "name": "name-sample",
+      "optimization_goal": {
+        "type": "COST_PER_SESSION",
+        "value": 7
+      },
+      "publication_date": "2026-12-01T10:00:00Z",
+      "start_date": "2026-12-01",
+      "state": "ARCHIVED",
+      "status": "DRAFT",
+      "updated_at": "2026-12-01T10:00:00Z"
+    },
+    "status": 201
+  },
+  "POST /campaigns/{campaign_id}/actions": {
+    "args": {
+      "account_id": 7,
+      "action": "PAUSE",
+      "campaign_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "active": true,
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "attribution_window_in_hours": 7,
+      "budget": 7,
+      "created_at": "2026-12-01T10:00:00Z",
+      "end_date": "2026-12-10",
+      "goal": "AWARENESS",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "name": "name-sample",
+      "optimization_goal": {
+        "type": "COST_PER_SESSION",
+        "value": 7
+      },
+      "publication_date": "2026-12-01T10:00:00Z",
+      "start_date": "2026-12-01",
+      "state": "ARCHIVED",
+      "status": "DRAFT",
+      "updated_at": "2026-12-01T10:00:00Z"
+    },
+    "status": 200
+  },
+  "POST /campaigns/{campaign_id}/duplicate": {
+    "args": {
+      "account_id": 7,
+      "active": true,
+      "attribution_window": "TWELVE_HOURS",
+      "campaign_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "goal": "AWARENESS",
+      "name": "name-sample",
+      "optimization_goal": {
+        "type": "COST_PER_SESSION",
+        "value": 1
+      },
+      "strategies": [
+        {
+          "active": true,
+          "budget": 1,
+          "budget_type": "DAILY",
+          "creative_ids": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+          "ends_at": "2026-12-10",
+          "frequency_cap": 1,
+          "frequency_mode": "AUTOMATIC",
+          "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "name": "name-sample",
+          "starts_at": "2026-12-01",
+          "targeting": {
+            "age_ranges": ["RANGE_18_20"],
+            "audiences": {
+              "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+              "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+            },
+            "dayparting": {
+              "custom_ranges": [
+                {
+                  "end": 0,
+                  "start": 0
+                }
+              ],
+              "preset": "CUSTOM"
+            },
+            "genders": ["MALE"],
+            "geo": {
+              "cities": {
+                "exclude": ["exclude-sample"],
+                "include": ["include-sample"]
+              },
+              "congressional_districts": {
+                "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+                "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+              },
+              "counties": {
+                "exclude": ["exclude-sample"],
+                "include": ["include-sample"]
+              },
+              "metro_codes": {
+                "exclude": ["exclude-sample"],
+                "include": ["include-sample"]
+              },
+              "regions": {
+                "exclude": ["exclude-sample"],
+                "include": ["include-sample"]
+              },
+              "zip_codes": {
+                "exclude": ["exclude-sample"],
+                "include": ["include-sample"]
+              }
+            },
+            "inventory": {
+              "exclude": ["exclude-sample"],
+              "include": ["include-sample"],
+              "type": "APPS_AND_CHANNELS"
+            }
+          }
+        }
+      ]
+    },
+    "response": {
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "status": 201
+  },
+  "POST /campaigns/{campaign_id}/publish": {
+    "args": {
+      "account_id": 7,
+      "campaign_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "active": true,
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "attribution_window_in_hours": 7,
+      "budget": 7,
+      "created_at": "2026-12-01T10:00:00Z",
+      "end_date": "2026-12-10",
+      "goal": "AWARENESS",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "name": "name-sample",
+      "optimization_goal": {
+        "type": "COST_PER_SESSION",
+        "value": 7
+      },
+      "publication_date": "2026-12-01T10:00:00Z",
+      "start_date": "2026-12-01",
+      "state": "ARCHIVED",
+      "status": "DRAFT",
+      "updated_at": "2026-12-01T10:00:00Z"
+    },
+    "status": 200
+  },
+  "POST /creatives/video": {
+    "args": {
+      "account_id": 7,
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "name": "name-sample",
+      "upload_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "url": "https://example.com/a"
+    },
+    "response": {
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "approval_status": "PROCESSING",
+      "asset_url": "https://example.com/a",
+      "block_reasons": [
+        {
+          "message": "message-sample",
+          "type": "GUIDELINES"
+        }
+      ],
+      "created_at": "2026-12-01T10:00:00Z",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "name": "name-sample",
+      "type": "VIDEO",
+      "updated_at": "2026-12-01T10:00:00Z",
+      "vast_tag_url": "https://example.com/a"
+    },
+    "status": 201
+  },
+  "POST /reports": {
+    "args": {
+      "advertiser_ids": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+      "attribution_window": "1h",
+      "dimensions": ["advertiser_id"],
+      "end_date": "2026-12-10",
+      "filters": [
+        {
+          "dimension": "event_source_id",
+          "values": ["values-sample"]
+        }
+      ],
+      "format": "JSON",
+      "granularity": "HOUR",
+      "metrics": ["spend"],
+      "start_date": "2026-12-01",
+      "timezone": "UTC"
+    },
+    "response": {
+      "completed_at": "2026-12-01T10:00:00Z",
+      "created_at": "2026-12-01T10:00:00Z",
+      "download_url": "https://example.com/a",
+      "failure_reason": {
+        "code": "code-sample",
+        "details": {},
+        "message": "message-sample"
+      },
+      "generated_url_time": "2026-12-01T10:00:00Z",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "status": "CREATED",
+      "url_expiration_time": "2026-12-01T10:00:00Z"
+    },
+    "status": 201
+  },
+  "POST /reports/purchases": {
+    "args": {
+      "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "end_date": "2026-12-10",
+      "filters": [
+        {
+          "dimension": "event_source_id",
+          "values": ["values-sample"]
+        }
+      ],
+      "start_date": "2026-12-01",
+      "timezone": "UTC"
+    },
+    "response": {
+      "data": [
+        {
+          "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "advertiser_name": "advertiser_name-sample",
+          "campaign_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "campaign_name": "campaign_name-sample",
+          "event_timestamp": "2026-12-01T10:00:00Z",
+          "event_type": "event_type-sample",
+          "event_value": 7,
+          "impression_timestamp": "2026-12-01T10:00:00Z",
+          "purchase_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "strategy_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "strategy_name": "strategy_name-sample"
+        }
+      ]
+    },
+    "status": 200
+  },
+  "POST /strategies": {
+    "args": {
+      "account_id": 7,
+      "active": true,
+      "bidding": {
+        "cpm": 1,
+        "mode": "MANUAL"
+      },
+      "budget": 1,
+      "budget_type": "DAILY",
+      "campaign_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "creative_ids": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+      "ends_at": "2026-12-10",
+      "frequency_cap": 1,
+      "frequency_mode": "AUTOMATIC",
+      "name": "name-sample",
+      "starts_at": "2026-12-01",
+      "targeting": {
+        "age_ranges": ["RANGE_18_20"],
+        "audiences": {
+          "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+          "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+        },
+        "dayparting": {
+          "custom_ranges": [
+            {
+              "end": 0,
+              "start": 0
+            }
+          ],
+          "preset": "CUSTOM"
+        },
+        "genders": ["MALE"],
+        "geo": {
+          "cities": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "congressional_districts": {
+            "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+            "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+          },
+          "counties": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "metro_codes": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "regions": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "zip_codes": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          }
+        },
+        "inventory": {
+          "exclude": ["exclude-sample"],
+          "include": ["include-sample"],
+          "type": "APPS_AND_CHANNELS"
+        }
+      }
+    },
+    "response": {
+      "active": true,
+      "bidding": {
+        "cpm": 1,
+        "mode": "MANUAL"
+      },
+      "budget": 7,
+      "budget_type": "DAILY",
+      "campaign_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "created_at": "2026-12-01T10:00:00Z",
+      "creative_ids": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+      "ends_at": "2026-12-10",
+      "frequency_cap": 7,
+      "frequency_mode": "AUTOMATIC",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "name": "name-sample",
+      "starts_at": "2026-12-01",
+      "state": "AUTHORIZED",
+      "targeting": {
+        "age_ranges": ["RANGE_18_20"],
+        "audiences": {
+          "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+          "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+        },
+        "dayparting": {
+          "custom_ranges": [
+            {
+              "end": 0,
+              "start": 0
+            }
+          ],
+          "preset": "CUSTOM"
+        },
+        "genders": ["MALE"],
+        "geo": {
+          "cities": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "congressional_districts": {
+            "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+            "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+          },
+          "counties": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "metro_codes": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "regions": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "zip_codes": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          }
+        },
+        "interests": ["interests-sample"],
+        "inventory": {
+          "exclude": ["exclude-sample"],
+          "include": ["include-sample"],
+          "type": "APPS_AND_CHANNELS"
+        }
+      },
+      "updated_at": "2026-12-01T10:00:00Z"
+    },
+    "status": 201
+  },
+  "POST /strategies/{strategy_id}/actions": {
+    "args": {
+      "account_id": 7,
+      "action": "PAUSE",
+      "strategy_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "active": true,
+      "bidding": {
+        "cpm": 1,
+        "mode": "MANUAL"
+      },
+      "budget": 7,
+      "budget_type": "DAILY",
+      "campaign_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "created_at": "2026-12-01T10:00:00Z",
+      "creative_ids": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+      "ends_at": "2026-12-10",
+      "frequency_cap": 7,
+      "frequency_mode": "AUTOMATIC",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "name": "name-sample",
+      "starts_at": "2026-12-01",
+      "state": "AUTHORIZED",
+      "targeting": {
+        "age_ranges": ["RANGE_18_20"],
+        "audiences": {
+          "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+          "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+        },
+        "dayparting": {
+          "custom_ranges": [
+            {
+              "end": 0,
+              "start": 0
+            }
+          ],
+          "preset": "CUSTOM"
+        },
+        "genders": ["MALE"],
+        "geo": {
+          "cities": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "congressional_districts": {
+            "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+            "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+          },
+          "counties": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "metro_codes": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "regions": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "zip_codes": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          }
+        },
+        "interests": ["interests-sample"],
+        "inventory": {
+          "exclude": ["exclude-sample"],
+          "include": ["include-sample"],
+          "type": "APPS_AND_CHANNELS"
+        }
+      },
+      "updated_at": "2026-12-01T10:00:00Z"
+    },
+    "status": 200
+  },
+  "POST /strategies/{strategy_id}/duplicate": {
+    "args": {
+      "account_id": 7,
+      "active": true,
+      "bidding": {
+        "cpm": 1,
+        "mode": "MANUAL"
+      },
+      "budget": 1,
+      "budget_type": "DAILY",
+      "campaign_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "creative_ids": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+      "ends_at": "2026-12-10",
+      "frequency_cap": 1,
+      "frequency_mode": "AUTOMATIC",
+      "name": "name-sample",
+      "starts_at": "2026-12-01",
+      "strategy_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "targeting": {
+        "age_ranges": ["RANGE_18_20"],
+        "audiences": {
+          "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+          "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+        },
+        "dayparting": {
+          "custom_ranges": [
+            {
+              "end": 0,
+              "start": 0
+            }
+          ],
+          "preset": "CUSTOM"
+        },
+        "genders": ["MALE"],
+        "geo": {
+          "cities": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "congressional_districts": {
+            "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+            "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+          },
+          "counties": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "metro_codes": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "regions": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "zip_codes": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          }
+        },
+        "inventory": {
+          "exclude": ["exclude-sample"],
+          "include": ["include-sample"],
+          "type": "APPS_AND_CHANNELS"
+        }
+      }
+    },
+    "response": {
+      "active": true,
+      "bidding": {
+        "cpm": 1,
+        "mode": "MANUAL"
+      },
+      "budget": 7,
+      "budget_type": "DAILY",
+      "campaign_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "created_at": "2026-12-01T10:00:00Z",
+      "creative_ids": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+      "ends_at": "2026-12-10",
+      "frequency_cap": 7,
+      "frequency_mode": "AUTOMATIC",
+      "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+      "name": "name-sample",
+      "starts_at": "2026-12-01",
+      "state": "AUTHORIZED",
+      "targeting": {
+        "age_ranges": ["RANGE_18_20"],
+        "audiences": {
+          "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+          "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+        },
+        "dayparting": {
+          "custom_ranges": [
+            {
+              "end": 0,
+              "start": 0
+            }
+          ],
+          "preset": "CUSTOM"
+        },
+        "genders": ["MALE"],
+        "geo": {
+          "cities": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "congressional_districts": {
+            "exclude": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+            "include": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"]
+          },
+          "counties": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "metro_codes": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "regions": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          },
+          "zip_codes": {
+            "exclude": ["exclude-sample"],
+            "include": ["include-sample"]
+          }
+        },
+        "interests": ["interests-sample"],
+        "inventory": {
+          "exclude": ["exclude-sample"],
+          "include": ["include-sample"],
+          "type": "APPS_AND_CHANNELS"
+        }
+      },
+      "updated_at": "2026-12-01T10:00:00Z"
+    },
+    "status": 201
+  },
+  "PUT /external-identities/{ext_id}/accounts/{account_id}": {
+    "args": {
+      "account_id": 1,
+      "advertisers": ["*"],
+      "ext_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "accounts": [
+        {
+          "account_id": 7,
+          "advertisers": ["*"]
+        }
+      ],
+      "ext_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "status": 200
+  },
+  "PUT /strategies/{strategy_id}/creatives": {
+    "args": {
+      "account_id": 7,
+      "creative_ids": ["3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"],
+      "strategy_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c"
+    },
+    "response": {
+      "data": [
+        {
+          "advertiser_id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "approval_status": "PROCESSING",
+          "asset_url": "https://example.com/a",
+          "block_reasons": [
+            {
+              "message": "message-sample",
+              "type": "GUIDELINES"
+            }
+          ],
+          "created_at": "2026-12-01T10:00:00Z",
+          "id": "3f0c2a6e-1b2d-4c3e-9a4f-5d6e7f8a9b0c",
+          "name": "name-sample",
+          "type": "VIDEO",
+          "updated_at": "2026-12-01T10:00:00Z",
+          "vast_tag_url": "https://example.com/a"
+        }
+      ],
+      "limit": 7,
+      "offset": 7,
+      "total": 7
+    },
+    "status": 200
+  }
+}

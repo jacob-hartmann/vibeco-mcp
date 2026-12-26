@@ -7,6 +7,46 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-26
+
+### Breaking changes
+
+The server now uses the Vibe API at `api.vibe.co` with OAuth client credentials. The API-key reporting API it used before closes in early 2027. Set `VIBE_CLIENT_ID` and `VIBE_CLIENT_SECRET` and remove `VIBE_API_KEY`.
+
+| Old                    | New                                       |
+| ---------------------- | ----------------------------------------- |
+| `VIBE_API_KEY`         | `VIBE_CLIENT_ID` and `VIBE_CLIENT_SECRET` |
+| `vibe.ping`            | `vibe.user.me`                            |
+| `vibe.apps.list`       | `apps` field of `vibe.advertisers.get`    |
+| `setup-api-key` prompt | Removed; see the README                   |
+
+- `vibe.advertisers.list`, `vibe.campaigns.list`, `vibe.reports.create`, `vibe.reports.status` and `vibe.purchases.list` keep their names but take and return what the new API defines.
+- Report inputs changed (for example `advertiser_ids`, `metrics`, `dimensions`), and `end_date` is exclusive.
+- HTTP transport is stateless: no session IDs, and no GET streams for 2025-era clients. Browser requests are accepted from loopback origins only.
+- Node.js 22.1 or later is required.
+
+### Added
+
+- 62 tools, one per operation of API revision 2027-01-01, with output schemas and annotations.
+- MCP 2026-07-28 support, with 2025-era clients still served.
+- `VIBE_TOOLSETS`, `VIBE_READ_ONLY`, `VIBE_SCOPES` and `VIBE_API_REVISION`.
+- Resources for campaigns, strategies, creatives, audiences and reports, with ID completion.
+- Prompts `launch-campaign`, `sync-audience` and `pacing-review`.
+
+### Changed
+
+- Moved to `@modelcontextprotocol/server` 2.6.0.
+- Requests are retried only when safe, and `Retry-After` is honoured.
+
+### Fixed
+
+- Resource list entries no longer assume a response shape the API did not return.
+
+### Security
+
+- The HTTP transport checks `Host` when bound to loopback and no longer allows every web origin.
+- Redirects are refused, and path parameters are encoded.
+
 ## [0.2.0] - 2026-12-26
 
 Dependency release. Tools, resources and prompts are unchanged. `0.1.0` was tagged
