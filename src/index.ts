@@ -1,108 +1,53 @@
 #!/usr/bin/env node
 /**
- * Vibe MCP Server
- *
- * A Model Context Protocol (MCP) server for Vibe CTV/streaming advertising reporting.
- *
- * This server provides tools, resources, and prompts for interacting
- * with the Vibe Reporting API via MCP-compatible clients.
- *
- * Supports two transport modes:
- * - stdio (default): JSON-RPC over stdin/stdout
- * - http: HTTP transport with StreamableHTTP
- *
- * Set MCP_TRANSPORT=http to use HTTP mode.
- *
- * All logging goes to stderr to avoid corrupting JSON-RPC over stdout.
- *
- * @see https://modelcontextprotocol.io/
- * @see https://help.vibe.co/en/articles/8943325-vibe-api-reporting
+ * Vibe MCP server. Transport is stdio by default, or HTTP with
+ * MCP_TRANSPORT=http. All logging goes to stderr.
  */
-
 import { createRequire } from "node:module";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import type { McpServer } from "@modelcontextprotocol/server";
+import { serveStdio } from "@modelcontextprotocol/server/stdio";
+import { getHttpServerConfig } from "./server/config.js";
+import { startHttpServer } from "./server/http-server.js";
+import { createServer } from "./server/mcp.js";
+import { loadToolSettings } from "./tools/toolsets.js";
+import {
+  loadVibeConfig,
+  MIGRATION_MESSAGE,
+  needsMigration,
+} from "./vibe/auth.js";
+import { VibeClient } from "./vibe/client.js";
 
-import { registerTools } from "./tools/index.js";
-import { registerResources } from "./resources/index.js";
-import { registerPrompts } from "./prompts/index.js";
-
-const SERVER_NAME = "vibeco-mcp";
-
-// Read version from package.json to keep it in sync
 const require = createRequire(import.meta.url);
-const packageJson = require("../package.json") as { version: string };
-const SERVER_VERSION = packageJson.version;
+const { version } = require("../package.json") as { version: string };
 
-/**
- * Start the server in stdio mode
- */
-async function startStdioServer(server: McpServer): Promise<void> {
-  const transport = new StdioServerTransport();
-  await server.connect(transport);
-  console.error(`[${SERVER_NAME}] Server running on stdio transport`);
-}
-
-/**
- * Create an MCP server with all handlers registered
- */
-function createServer(): McpServer {
-  const server = new McpServer(
-    { name: SERVER_NAME, version: SERVER_VERSION },
-    {
-      instructions:
-        "Vibe MCP server for CTV/streaming advertising analytics. " +
-        "Start with vibe.ping to verify connectivity. " +
-        "Use vibe.advertisers.list to discover advertisers, then vibe.campaigns.list for campaign details. " +
-        "Create reports with vibe.reports.create and check status with vibe.reports.status.",
-    }
-  );
-
-  registerTools(server);
-  registerResources(server);
-  registerPrompts(server);
-
-  return server;
-}
-
-/**
- * Start the server in HTTP mode
- */
-async function startHttpServerMode(): Promise<void> {
-  const { getHttpServerConfig, startHttpServer } =
-    await import("./server/index.js");
-
-  const config = getHttpServerConfig();
-  await startHttpServer(createServer, config);
-}
-
-/**
- * Main entry point
- */
 async function main(): Promise<void> {
-  const transport = process.env["MCP_TRANSPORT"] ?? "stdio";
+  if (needsMigration()) throw new Error(MIGRATION_MESSAGE);
+
+  const tools = loadToolSettings();
+  let client: VibeClient | undefined;
+  // Created on first use, so tools can be listed before credentials are set.
+  const getClient = (): VibeClient =>
+    (client ??= new VibeClient(loadVibeConfig()));
+  const factory = (): McpServer => createServer({ version, getClient, tools });
+
+  const http = process.env["MCP_TRANSPORT"] === "http";
+  const running = http
+    ? await startHttpServer(factory, getHttpServerConfig())
+    : serveStdio(factory);
   console.error(
-    `[${SERVER_NAME}] Starting server v${SERVER_VERSION} (${transport} transport)...`
+    `[vibeco-mcp] v${version} running on ${http ? "HTTP" : "stdio"}`
   );
 
-  if (transport === "http") {
-    await startHttpServerMode();
-  } else {
-    const server = createServer();
-
-    process.on("SIGTERM", () => {
-      void server.close();
+  for (const signal of ["SIGINT", "SIGTERM"] as const) {
+    process.once(signal, () => {
+      void running.close().then(() => process.exit(0));
     });
-    process.on("SIGINT", () => {
-      void server.close();
-    });
-
-    await startStdioServer(server);
   }
 }
 
-// Run the server
 main().catch((error: unknown) => {
-  console.error(`[${SERVER_NAME}] Fatal error:`, error);
+  console.error(
+    `[vibeco-mcp] ${error instanceof Error ? error.message : String(error)}`
+  );
   process.exit(1);
 });

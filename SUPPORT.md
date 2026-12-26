@@ -21,7 +21,7 @@ Before opening an issue, please:
 
 1. **Read the documentation** - Check the [README](./README.md) and inline code comments
 2. **Check existing issues** - Your question may already be answered
-3. **Check the Vibe API docs** - Many issues relate to Vibe itself: <https://help.vibe.co/en/articles/8943325-vibe-api-reporting>
+3. **Check the Vibe API docs** - Many issues relate to Vibe itself: <https://developers.vibe.co/>
 4. **Check the MCP documentation** - For protocol-level questions: <https://modelcontextprotocol.io/>
 
 ## Opening Issues
